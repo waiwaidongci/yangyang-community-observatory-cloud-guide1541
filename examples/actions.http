@@ -333,3 +333,72 @@ Content-Type: application/json
     "at": 110
   }
 }
+
+###
+
+# 7. Relay planning: expected HTTP 200 with a Pareto frontier and selected table
+POST {{base}}/v1/actions/open-relay-shift
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "shift": "watch-110",
+  "duty_actor": "lead-reader",
+  "start_slot": 10,
+  "end_slot": 12,
+  "captains": [
+    "captain-a",
+    "captain-b"
+  ],
+  "nights": [
+    {
+      "night": "night-one",
+      "broken_lines": [
+        "red-line"
+      ]
+    },
+    {
+      "night": "night-two",
+      "broken_lines": []
+    }
+  ],
+  "calls": [
+    {
+      "slot": 10,
+      "caller": "lead-reader",
+      "callee": "volunteer",
+      "channel": "visitor-guidance",
+      "line": "red-line"
+    },
+    {
+      "slot": 10,
+      "caller": "lead-reader",
+      "callee": "captain-a",
+      "channel": "visitor-guidance",
+      "line": "green-line"
+    },
+    {
+      "slot": 11,
+      "caller": "volunteer",
+      "callee": "captain-a",
+      "channel": "visitor-guidance",
+      "line": "green-line"
+    },
+    {
+      "slot": 12,
+      "caller": "volunteer",
+      "callee": "captain-b",
+      "channel": "visitor-guidance",
+      "line": "green-line"
+    }
+  ],
+  "query": {
+    "words": "东台 冬季 山脊",
+    "observatory": "cliff-commons",
+    "deck": "east-deck",
+    "season": "winter",
+    "policy_revision": "runbook-r8",
+    "group": "winter-club",
+    "at": 110
+  }
+}

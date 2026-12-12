@@ -47,6 +47,7 @@ service/             业务服务包
     desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
+    relay.py           Plan fixed phone-relay tables over outage nights, register live slots and continuation plans.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入
