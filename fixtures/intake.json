@@ -1,0 +1,293 @@
+{
+  "first": {
+    "state": "observatory_citation_ready",
+    "issuable": true,
+    "deck": "east-deck",
+    "for_group": "winter-club",
+    "at": 110,
+    "runbook": "runbook-r8",
+    "diagnostic": {
+      "metric": "deck-checkpoint-weather-envelope",
+      "expected": {
+        "checkpoints": [
+          "park-edge",
+          "ridge"
+        ],
+        "max_cloud_percent": 55,
+        "min_visibility_km10": 32,
+        "freshness_minutes": 20
+      },
+      "observed": {
+        "fresh_checkpoints": 2,
+        "missing_checkpoints": [],
+        "overcast": [],
+        "limited_visibility": [],
+        "conflicting_checkpoints": [],
+        "tour_window_open": true
+      },
+      "failed": [],
+      "violation_count": 0
+    }
+  },
+  "second": {
+    "state": "observatory_weather_review",
+    "issuable": false,
+    "diagnostic": {
+      "metric": "deck-checkpoint-weather-envelope",
+      "expected": {
+        "checkpoints": [
+          "park-edge",
+          "ridge"
+        ],
+        "max_cloud_percent": 55,
+        "min_visibility_km10": 32,
+        "freshness_minutes": 20
+      },
+      "observed": {
+        "fresh_checkpoints": 2,
+        "missing_checkpoints": [],
+        "overcast": [
+          "ridge"
+        ],
+        "limited_visibility": [
+          "ridge"
+        ],
+        "conflicting_checkpoints": [],
+        "tour_window_open": true
+      },
+      "failed": [
+        "cloud_ceiling",
+        "visibility"
+      ],
+      "violation_count": 2
+    }
+  },
+  "initial": {
+    "shelf": "reading-room",
+    "edition": "morning-edition",
+    "expected_generation": 0,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "runbook-team",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-1",
+        "record": {
+          "heading": "东台冬季值班册 R8",
+          "quotation": "公园边与山脊两点都要核验；20 分钟以内观测有效。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "deck-policy",
+          "details": {
+            "checkpoints": [
+              "ridge",
+              "park-edge"
+            ],
+            "max_cloud_percent": 55,
+            "min_visibility_km10": 32,
+            "freshness": 20
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-2",
+        "record": {
+          "heading": "公园边 96 分钟观测",
+          "quotation": "公园边云量 42%，能见度 4.6 公里。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "checkpoint-observation",
+          "details": {
+            "checkpoint": "park-edge",
+            "observed_at": 96,
+            "cloud_percent": 42,
+            "visibility_km10": 46
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "山脊 104 分钟观测",
+          "quotation": "山脊云量 48%，能见度 4.2 公里。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "checkpoint-observation",
+          "details": {
+            "checkpoint": "ridge",
+            "observed_at": 104,
+            "cloud_percent": 48,
+            "visibility_km10": 42
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-4",
+        "record": {
+          "heading": "观星社预约单",
+          "quotation": "本组东台时段为 90 至 145 分钟。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "tour-hours",
+          "details": {
+            "minutes": [
+              90,
+              145
+            ],
+            "group": "winter-club"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "damaged-import",
+        "record": {
+          "heading": "东台冬季值班册 R8",
+          "quotation": "公园边与山脊两点都要核验；20 分钟以内观测有效。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "deck-policy",
+          "details": {
+            "checkpoints": [
+              "ridge",
+              "park-edge"
+            ],
+            "max_cloud_percent": 105,
+            "min_visibility_km10": 32,
+            "freshness": 20
+          }
+        }
+      }
+    ]
+  },
+  "revised": {
+    "shelf": "reading-room",
+    "edition": "afternoon-edition",
+    "expected_generation": 1,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "山脊 104 分钟观测",
+          "quotation": "山脊站推送云量 63%，能见度 2.8 公里。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "checkpoint-observation",
+          "details": {
+            "checkpoint": "ridge",
+            "observed_at": 104,
+            "cloud_percent": 63,
+            "visibility_km10": 28
+          }
+        }
+      }
+    ]
+  },
+  "repaired": {
+    "shelf": "reading-room",
+    "edition": "verified-edition",
+    "expected_generation": 2,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "山脊 104 分钟观测",
+          "quotation": "值班员复核山脊站正确的云量为 48%，能见度 4.2 公里。",
+          "observatory": "cliff-commons",
+          "deck": "east-deck",
+          "season": "winter",
+          "policy_revision": "runbook-r8",
+          "kind": "checkpoint-observation",
+          "details": {
+            "checkpoint": "ridge",
+            "observed_at": 104,
+            "cloud_percent": 48,
+            "visibility_km10": 42
+          }
+        }
+      }
+    ]
+  },
+  "grant": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "expected_epoch": 0,
+    "expires": 80,
+    "role": "editor",
+    "channels": [
+      "visitor-guidance"
+    ],
+    "scopes": [
+      "published",
+      "runbook-team"
+    ],
+    "sponsor": "none"
+  },
+  "request": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "channel": "visitor-guidance",
+    "query": {
+      "words": "东台 冬季 山脊",
+      "observatory": "cliff-commons",
+      "deck": "east-deck",
+      "season": "winter",
+      "policy_revision": "runbook-r8",
+      "group": "winter-club",
+      "at": 110
+    }
+  },
+  "file": {
+    "file": "counter-question-12",
+    "actor": "lead-reader"
+  },
+  "handoff": {
+    "file": "counter-question-12",
+    "actor": "lead-reader",
+    "copy": "receipt-12"
+  },
+  "changes": {
+    "at": 125
+  },
+  "stage": "stage-observatory-weather-bundle",
+  "publish": "publish-observatory-weather-bundle",
+  "search": "find-observatory-deck-guide",
+  "open": "open-observatory-guidance-question",
+  "diagnose": "diagnose-observatory-checkpoints"
+}
